@@ -11,8 +11,8 @@ import { useSearchParams } from 'next/navigation';
 
 const Home = () => {
   const searchParams = useSearchParams();
-  const id = searchParams.get("id");
-  const page = searchParams.get("page");
+  const id = searchParams?.get("id");
+  const page = searchParams?.get("page");
 
   const [accounts, setAccounts] = useState<any>(null);
   const [account, setAccount] = useState<any>(null);

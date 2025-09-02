@@ -68,8 +68,7 @@ const Home = () => {
         <RecentTransactions
           accounts={accounts}
           transactions={transactions}
-          page={1}
-        />
+          page={1} appwriteItemId={""}        />
       </div>
 
       <RightSidebar user={user} transactions={transactions} banks={accounts.slice(0, 2)} />

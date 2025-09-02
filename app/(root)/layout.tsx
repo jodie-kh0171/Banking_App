@@ -1,4 +1,4 @@
-"use client"  // add this at the very top
+"use client"  
 
 import MobileNav from "@/components/MobileNav";
 import Sidebar from "@/components/Sidebar";
@@ -16,7 +16,7 @@ export default function RootLayout({
   const router = useRouter();
 
   useEffect(() => {
-    const user = getLoggedInUser(); // now safe, runs only in browser
+    const user = getLoggedInUser(); 
     if (!user) {
       router.push("/sign-in");
     } else {
@@ -24,7 +24,7 @@ export default function RootLayout({
     }
   }, [router]);
 
-  if (!loggedIn) return null; // or show loading state
+  if (!loggedIn) return null; 
 
   return (
     <main className="flex h-screen w-full font-inter">

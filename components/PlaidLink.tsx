@@ -16,16 +16,13 @@ const PlaidLink = ({ user, variant = "default" }: PlaidLinkProps) => {
   const router = useRouter();
   const [success, setSuccess] = useState(false);
 
-  // 🔄 Fake Plaid Connect
+  // Fake Plaid Connect
   const handleConnect = async () => {
     // Instead of calling Plaid, we just store a fake bank account in localStorage
     await createBankAccount({
       userId: user.id,
-      bankId: "fake-bank-" + Date.now(),
-      accountId: "acc_" + Date.now(),
-      accessToken: "fake_access_" + Date.now(),
-      fundingSourceUrl: "https://example.com/funding",
-      shareableId: "share_" + Date.now(),
+      bankName: "Fake Bank",
+      accountNumber: "acc_" + Date.now(),
     });
 
     setSuccess(true);

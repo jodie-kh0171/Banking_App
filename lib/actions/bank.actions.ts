@@ -25,7 +25,6 @@ export const addBank = async (bank: Bank) => {
     subtype: bank.subtype || "",
     availableBalance: bank.availableBalance || 0,
     currentBalance: bank.currentBalance || 0,
-    // ✅ FIX: was `sharableId` (typo), now `shareableId`
     shareableId: bank.shareableId || crypto.randomUUID(),
   };
 
@@ -68,6 +67,5 @@ export const getAccount = async ({ bankId }: { bankId: string }) => {
       new Date(b.date).getTime() - new Date(a.date).getTime()
   );
 
-  // ✅ FIX: return consistent shape (like getAccounts does)
   return { data: bank, transactions: sortedTransactions };
 };

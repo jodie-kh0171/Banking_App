@@ -23,7 +23,6 @@ export const BankDropdown = ({
   const router = useRouter();
   const [selected, setSelected] = useState<Account | null>(null);
 
-  // ✅ Initialize selected when accounts are loaded
   useEffect(() => {
     if (accounts.length > 0) {
       setSelected(accounts[0]);
@@ -48,7 +47,6 @@ export const BankDropdown = ({
     }
   };
 
-  // ✅ If no accounts yet, render a disabled dropdown
   if (!selected) {
     return (
       <Select disabled>
@@ -65,7 +63,6 @@ export const BankDropdown = ({
 
   return (
     <Select
-      // ✅ use optional chaining so it never breaks
       defaultValue={selected?.appwriteItemId}
       onValueChange={(value) => handleBankChange(value)}
     >
@@ -90,7 +87,7 @@ export const BankDropdown = ({
           </SelectLabel>
           {accounts.map((account: Account) => (
             <SelectItem
-              key={account.id}
+              key={account.appwriteItemId}
               value={account.appwriteItemId}
               className="cursor-pointer border-t"
             >
@@ -105,5 +102,6 @@ export const BankDropdown = ({
         </SelectGroup>
       </SelectContent>
     </Select>
+
   );
 };

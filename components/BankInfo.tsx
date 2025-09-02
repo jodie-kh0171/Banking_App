@@ -43,9 +43,10 @@ const BankInfo = ({ account, appwriteItemId, type }: BankInfoProps) => {
           src="/icons/connect-bank.svg"
           width={20}
           height={20}
-          alt={account.subtype}
+          alt={account?.subtype || "Bank icon"}
           className="m-2 min-w-5"
         />
+
       </figure>
       <div className="flex w-full flex-1 flex-col justify-center gap-1">
         <div className="bank-info_content">

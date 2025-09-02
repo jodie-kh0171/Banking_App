@@ -1,7 +1,7 @@
 'use server'
 
 import { cookies } from "next/headers"
-import { db } from "../db"   
+import { db } from "../db"
 import bcrypt from "bcrypt"
 
 interface SignUpParams {
@@ -22,7 +22,6 @@ interface SignInParams {
   password: string
 }
 
-// 🔹 Sign Up User (MySQL only, no Dwolla)
 export async function signUp(userData: SignUpParams) {
   const hashedPassword = await bcrypt.hash(userData.password, 10)
 
@@ -48,7 +47,9 @@ export async function signUp(userData: SignUpParams) {
   const insertId = (result as any).insertId
 
   // 2. Save session cookie
-  cookies().set("session_user", insertId.toString(), {
+  ;(await
+    // 2. Save session cookie
+    cookies()).set("session_user", insertId.toString(), {
     httpOnly: true,
     sameSite: "strict",
     secure: true,
@@ -58,7 +59,7 @@ export async function signUp(userData: SignUpParams) {
   return { id: insertId, ...userData, password: undefined }
 }
 
-// 🔹 Sign In User
+// Sign In User
 export async function signIn({ email, password }: SignInParams) {
   const [rows] = await db.query(`SELECT * FROM users WHERE email = ? LIMIT 1`, [
     email,
@@ -71,7 +72,9 @@ export async function signIn({ email, password }: SignInParams) {
   if (!isMatch) throw new Error("Invalid email or password")
 
   // save session
-  cookies().set("session_user", user.id.toString(), {
+  ;(await
+    // save session
+    cookies()).set("session_user", user.id.toString(), {
     httpOnly: true,
     sameSite: "strict",
     secure: true,
@@ -82,9 +85,9 @@ export async function signIn({ email, password }: SignInParams) {
   return user
 }
 
-// 🔹 Get Logged-in User
+// Get Logged-in User
 export async function getLoggedInUser() {
-  const session = cookies().get("session_user")
+  const session = (await cookies()).get("session_user")
   if (!session) return null
 
   const [rows] = await db.query(`SELECT * FROM users WHERE id = ?`, [
@@ -97,13 +100,13 @@ export async function getLoggedInUser() {
   return user
 }
 
-// 🔹 Logout
+// Logout
 export async function logoutAccount() {
-  cookies().delete("session_user")
+  (await cookies()).delete("session_user")
   return { success: true }
 }
 
-// 🔹 Save Bank Account (just store info in MySQL)
+// Save Bank Account (just store info in MySQL)
 export async function createBankAccount({
   userId,
   bankName,
@@ -115,18 +118,21 @@ export async function createBankAccount({
 }) {
   const [result] = await db.query(
     `INSERT INTO bank_accounts (user_id, bank_name, account_number) VALUES (?, ?, ?)`,
-    [userId, bankName, accountNumber]   
+    [userId, bankName, accountNumber]
   )
 
   return { id: (result as any).insertId, userId, bankName, accountNumber }
 }
 
-
-// 🔹 Get Banks for a User
+// Get Banks for a User
 export async function getBanks(userId: number) {
+  console.log("getBanks() received:", userId, typeof userId)
+
   const [rows] = await db.query(
     `SELECT * FROM bank_accounts WHERE user_id = ?`,
     [userId]
   )
+
   return rows as any[]
 }
+
